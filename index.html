@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Auto UMKM – Prototipe UI/UX</title>
+<meta name="claude:search" content="Prototipe interaktif aplikasi kasir Auto UMKM untuk usaha kecil: kasir digital, stok otomatis berkurang saat transaksi, peringatan stok menipis, dasbor omzet dan rekomendasi belanja, serta pengaturan akun dan paket langganan. Tampilan ponsel berwarna biru dan putih, mirip aplikasi POS seperti Moka atau Majoo.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap">
+<style>
+:root{--bg:#e8edf6;--surface:#fff;--soft:#f1f5f9;--ink:#0f172a;--mute:#64748b;--line:#dbe3ee;--pri:#2563eb;--pri-ink:#fff;--warn:#dc2626;--warn-bg:#fee2e2;--ok:#047857;--ok-bg:#d1fae5;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--surface:#111a2e;--soft:#1a2540;--ink:#e8eefc;--mute:#94a3b8;--line:#25324f;--pri:#5b8cff;--pri-ink:#0b1220;--warn:#fca5a5;--warn-bg:#4a1d24;--ok:#6ee7b7;--ok-bg:#0f3a2e}}
+:root[data-theme="dark"]{--bg:#0b1220;--surface:#111a2e;--soft:#1a2540;--ink:#e8eefc;--mute:#94a3b8;--line:#25324f;--pri:#5b8cff;--pri-ink:#0b1220;--warn:#fca5a5;--warn-bg:#4a1d24;--ok:#6ee7b7;--ok-bg:#0f3a2e}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:500 15px/1.45 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;justify-content:center;align-items:center}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.app{width:100%;max-width:410px;height:100%;max-height:820px;background:var(--surface);display:flex;flex-direction:column;position:relative;overflow:hidden}
+@media(min-width:520px){.app{border-radius:28px;border:1px solid var(--line);box-shadow:0 20px 60px rgba(15,23,42,.18)}}
+header{background:var(--pri);color:var(--pri-ink);padding:16px 18px;display:flex;justify-content:space-between;align-items:center}
+header h1{font-size:18px;font-weight:800;margin:0}
+header small{display:block;font-weight:500;opacity:.85;font-size:12px}
+.chip{background:rgba(255,255,255,.2);border-radius:99px;padding:4px 10px;font-size:12px;font-weight:700}
+main{flex:1;overflow:auto;padding:14px 16px 18px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:var(--surface)}
+nav button{padding:10px 0 12px;font-size:12px;font-weight:700;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:3px}
+nav button[aria-current=page]{color:var(--pri)}
+nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+h2{font-size:16px;margin:4px 0 10px;font-weight:800}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.item{background:var(--soft);border-radius:12px;padding:11px 13px;margin-bottom:8px}
+.item b{font-weight:700}
+.sub{color:var(--mute);font-size:12px}
+.menu{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px}
+.menu button{background:var(--soft);border:1.5px solid transparent;border-radius:12px;padding:10px 6px;text-align:left}
+.menu button:hover{border-color:var(--pri)}
+.menu .n{font-weight:700;font-size:13px}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:28px;height:28px;border-radius:8px;background:var(--surface);border:1px solid var(--line);font-weight:800}
+.total{border-top:1.5px solid var(--ink);margin-top:12px;padding-top:10px;font-weight:800;font-size:17px}
+.total span:last-child{color:var(--pri)}
+.pay{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}
+.pay button{border:1.5px solid var(--pri);color:var(--pri);border-radius:10px;padding:8px 0;font-size:12px;font-weight:700}
+.pay button[aria-pressed=true]{background:var(--pri);color:var(--pri-ink)}
+.cta{width:100%;background:var(--pri);color:var(--pri-ink);border-radius:12px;padding:14px;font-weight:800;font-size:15px}
+.cta:disabled{opacity:.45;cursor:not-allowed}
+.ghost{border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:700;font-size:13px}
+.low{background:var(--warn-bg)}
+.low .sub,.low b{color:var(--warn)}
+.tag{font-size:11px;font-weight:800;color:var(--warn)}
+.bar{height:6px;background:var(--line);border-radius:9px;margin-top:7px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--pri)}
+.low .bar i{background:var(--warn)}
+.rec{border:1.5px solid var(--pri);border-radius:12px;padding:12px 14px;margin-top:14px}
+.rec h3{margin:0 0 4px;font-size:14px;color:var(--pri)}
+.kpi{display:grid;grid-template-columns:1.4fr 1fr;gap:8px}
+.kpi div{background:var(--soft);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:20px;font-weight:800}
+.seg{display:flex;background:var(--soft);border-radius:10px;padding:3px;margin-bottom:12px}
+.seg button{flex:1;padding:7px;border-radius:8px;font-weight:700;font-size:13px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.chart{display:flex;align-items:flex-end;gap:7px;height:130px;margin:8px 0 4px}
+.chart div{flex:1;background:var(--pri);border-radius:5px 5px 0 0;min-height:4px;transition:height .4s}
+.days{display:flex;gap:7px;font-size:11px;color:var(--mute)}.days span{flex:1;text-align:center}
+.plans{display:grid;gap:8px}
+.plan{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;text-align:left;width:100%}
+.plan[aria-pressed=true]{border-color:var(--pri);background:var(--soft)}
+.plan .pr{font-weight:800;color:var(--pri)}
+.sheet{position:absolute;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:flex-end;z-index:5}
+.sheet>div{background:var(--surface);width:100%;border-radius:22px 22px 0 0;padding:20px 18px 24px;max-height:85%;overflow:auto}
+.struk{font-family:ui-monospace,Menlo,monospace;font-size:13px;border:1.5px dashed var(--line);border-radius:12px;padding:14px;margin:12px 0}
+.struk .row{margin:3px 0}
+.toast{position:absolute;left:16px;right:16px;bottom:78px;background:var(--ink);color:var(--surface);border-radius:12px;padding:11px 14px;font-weight:700;font-size:13px;z-index:6}
+.lock{text-align:center;padding:50px 20px;color:var(--mute)}
+.empty{text-align:center;color:var(--mute);padding:18px 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header><div><h1>Auto UMKM</h1><small id="outlet">Kedai Kopi Semarang · Pemilik</small></div><span class="chip" id="net">● Online</span></header>
+  <main id="main"></main>
+  <nav id="nav"></nav>
+</div>
+<script>
+var P=[{id:'kopi',n:'Kopi Susu',p:18000,r:{biji:.02,susu:.2,gula:.01}},{id:'roti',n:'Roti Bakar',p:15000,r:{roti:2}},{id:'teh',n:'Es Teh',p:8000,r:{gula:.02}}];
+var S={susu:{n:'Susu UHT',u:'liter',s:42,m:20},biji:{n:'Biji Kopi',u:'kg',s:6,m:8},roti:{n:'Roti Tawar',u:'pcs',s:25,m:15},gula:{n:'Gula',u:'kg',s:3,m:5}};
+var st={tab:'kasir',cart:{kopi:2,roti:1,teh:3},method:'QRIS',online:true,role:'Pemilik',plan:'Pro',per:'Harian',sold:{kopi:0,roti:0,teh:0},omzet:0,trx:0,sheet:null,toast:''};
+var BASE={kopi:212,roti:130,teh:97},WEEK=[1.2,1.5,1.4,1.7,1.6,2.0];
+var rp=function(n){return 'Rp'+Math.round(n).toLocaleString('id-ID')};
+var jt=function(n){return 'Rp'+(n/1e6).toFixed(2).replace('.',',')+' jt'};
+var num=function(n){return (Math.round(n*10)/10).toString().replace('.',',')};
+var total=function(){return P.reduce(function(a,x){return a+(st.cart[x.id]||0)*x.p},0)};
+var count=function(){return P.reduce(function(a,x){return a+(st.cart[x.id]||0)},0)};
+function need(){var t={};P.forEach(function(x){var q=st.cart[x.id]||0;for(var k in x.r)t[k]=(t[k]||0)+x.r[k]*q});return t}
+function canAdd(id){var x=P.find(function(p){return p.id===id}),n=need();for(var k in x.r){if(S[k].s<(n[k]||0)+x.r[k])return k}return null}
+function toast(m){st.toast=m;draw();clearTimeout(toast.t);toast.t=setTimeout(function(){st.toast='';draw()},2200)}
+var ICON={kasir:'<path d="M5 3h14v5H5zM3 8h18v13H3zM8 13h2M12 13h2M16 13h0"/>',stok:'<path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/>',dasbor:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',akun:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'};
+var TABS=[['kasir','Kasir'],['stok','Stok'],['dasbor','Dasbor'],['akun','Akun']];
+
+function vKasir(){
+  var h='<h2>Kasir digital</h2><div class="menu">'+P.map(function(x){return '<button data-a="add" data-id="'+x.id+'"><div class="n">'+x.n+'</div><div class="sub">'+rp(x.p)+'</div></button>'}).join('')+'</div>';
+  var rows=P.filter(function(x){return st.cart[x.id]}).map(function(x){var q=st.cart[x.id];
+    return '<div class="item row"><div><b>'+x.n+'</b><div class="sub">'+rp(x.p)+' × '+q+'</div></div><div class="qty"><button data-a="dec" data-id="'+x.id+'" aria-label="Kurangi '+x.n+'">−</button><b>'+q+'</b><button data-a="add" data-id="'+x.id+'" aria-label="Tambah '+x.n+'">+</button></div><b>'+rp(q*x.p)+'</b></div>'}).join('');
+  h+=rows||'<div class="empty">Keranjang kosong. Ketuk menu di atas untuk mulai transaksi.</div>';
+  h+='<div class="row total"><span>Total</span><span>'+rp(total())+'</span></div><div class="pay">'+['Tunai','QRIS','E-Wallet','Transfer'].map(function(m){return '<button data-a="m" data-m="'+m+'" aria-pressed="'+(st.method===m)+'">'+m+'</button>'}).join('')+'</div>';
+  h+='<button class="cta" data-a="pay"'+(count()?'':' disabled')+'>Bayar &amp; cetak struk</button><p class="sub" style="text-align:center;margin:10px 0 0">Stok otomatis berkurang setelah bayar</p>';
+  return h}
+function low(){return Object.keys(S).filter(function(k){return S[k].s<S[k].m})}
+function vStok(){
+  var h='<h2>Stok barang</h2>'+Object.keys(S).map(function(k){var s=S[k],l=s.s<s.m,pct=Math.min(100,s.s/(s.m*2)*100);
+    return '<div class="item'+(l?' low':'')+'"><div class="row"><div><b>'+s.n+' ('+s.u+')</b><div class="sub">Stok '+num(s.s)+' | Minimum '+s.m+'</div></div>'+(l?'<span class="tag">MENIPIS</span>':'')+'<button class="ghost" data-a="restock" data-k="'+k+'">+ Stok masuk</button></div><div class="bar"><i style="width:'+pct+'%"></i></div></div>'}).join('');
+  var L=low();
+  h+=L.length?'<div class="rec"><h3>Rekomendasi belanja</h3><div>'+L.map(function(k){var q=Math.ceil(S[k].m*2-S[k].s);return S[k].n+' '+q+' '+S[k].u}).join(', ')+'</div><div class="sub">berdasarkan penjualan 7 hari</div><button class="ghost" style="margin-top:10px" data-a="po">Buat daftar belanja</button></div>':'<div class="rec"><h3>Stok aman</h3><div class="sub">Belum ada barang di bawah batas minimum.</div></div>';
+  return h}
+function vDasbor(){
+  if(st.role==='Kasir')return '<div class="lock"><b>Dasbor hanya untuk pemilik</b><p>Ganti peran ke Pemilik di tab Akun untuk melihat omzet dan laba.</p></div>';
+  var mult={Harian:[1850000,64],Mingguan:[12400000,430],Bulanan:[51300000,1820]}[st.per];
+  var om=mult[0]+st.omzet,tr=mult[1]+st.trx;
+  var w=WEEK.concat([1.85+st.omzet/1e6]);
+  var top=P.map(function(x){return{n:x.n,c:BASE[x.id]+st.sold[x.id]}}).sort(function(a,b){return b.c-a.c});
+  return '<h2>Dasbor analisis</h2><div class="seg">'+['Harian','Mingguan','Bulanan'].map(function(p){return '<button data-a="per" data-p="'+p+'" aria-pressed="'+(st.per===p)+'">'+p+'</button>'}).join('')+'</div>'+
+  '<div class="kpi"><div><span class="sub">Omzet</span><b>'+jt(om)+'</b></div><div><span class="sub">Transaksi</span><b>'+tr+'</b></div></div>'+
+  '<div class="item" style="margin-top:8px"><span class="sub">Estimasi laba</span><div class="row"><b>'+jt(om*.42)+'</b><span class="sub">margin ± 42%</span></div></div>'+
+  '<h2 style="margin-top:14px">Penjualan 7 hari</h2><div class="chart" role="img" aria-label="Grafik penjualan 7 hari">'+w.map(function(v){return '<div style="height:'+Math.min(100,v/2.4*100)+'%"></div>'}).join('')+'</div><div class="days">'+['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map(function(d){return '<span>'+d+'</span>'}).join('')+'</div>'+
+  '<h2 style="margin-top:14px">Produk terlaris</h2>'+top.map(function(t,i){return '<div class="item row"><span>'+(i+1)+'. '+t.n+'</span><b>'+t.c+'</b></div>'}).join('')+
+  '<button class="ghost" style="width:100%" data-a="exp">Ekspor laporan (PDF/Excel)</button>'}
+function vAkun(){
+  var pl=[['Starter','Rp49.000','1 outlet, kasir, stok, dasbor dasar'],['Pro','Rp99.000','Rekomendasi belanja, multi-pengguna'],['Enterprise','Rp199.000','Multi-cabang dan ekspor lengkap']];
+  return '<h2>Peran pengguna</h2><div class="seg">'+['Pemilik','Kasir'].map(function(r){return '<button data-a="role" data-r="'+r+'" aria-pressed="'+(st.role===r)+'">'+r+'</button>'}).join('')+'</div>'+
+  '<h2>Koneksi</h2><button class="item row" style="width:100%;text-align:left" data-a="net"><span><b>Mode luring</b><div class="sub">Transaksi tetap tercatat dan disinkronkan saat tersambung</div></span><b>'+(st.online?'Mati':'Aktif')+'</b></button>'+
+  '<h2 style="margin-top:14px">Paket langganan</h2><div class="plans">'+pl.map(function(p){return '<button class="plan" data-a="plan" data-p="'+p[0]+'" aria-pressed="'+(st.plan===p[0])+'"><div class="row"><b>'+p[0]+'</b><span class="pr">'+p[1]+'/bln</span></div><div class="sub">'+p[2]+'</div></button>'}).join('')+'</div>'}
+function vSheet(){
+  if(!st.sheet)return '';
+  var s=st.sheet;
+  if(s.type==='po')return '<div class="sheet"><div><h2>Daftar belanja</h2><div class="struk">'+s.rows.map(function(r){return '<div class="row"><span>'+r[0]+'</span><span>'+r[1]+'</span></div>'}).join('')+'</div><button class="cta" data-a="close">Salin ke WhatsApp</button></div></div>';
+  return '<div class="sheet"><div><h2>Pembayaran berhasil</h2><div class="sub">Struk digital · '+s.method+'</div><div class="struk">'+s.rows.map(function(r){return '<div class="row"><span>'+r[0]+'</span><span>'+r[1]+'</span></div>'}).join('')+'<hr style="border:0;border-top:1px dashed var(--line)"><div class="row"><b>Total</b><b>'+s.total+'</b></div></div><button class="cta" data-a="close">Transaksi baru</button></div></div>'}
+function draw(){
+  var m=document.getElementById('main'),y=m.scrollTop;
+  m.innerHTML={kasir:vKasir,stok:vStok,dasbor:vDasbor,akun:vAkun}[st.tab]();m.scrollTop=y;
+  document.getElementById('nav').innerHTML=TABS.map(function(t){var b=t[0]==='stok'&&low().length?' ('+low().length+')':'';return '<button data-a="tab" data-t="'+t[0]+'"'+(st.tab===t[0]?' aria-current="page"':'')+'><svg viewBox="0 0 24 24">'+ICON[t[0]]+'</svg>'+t[1]+b+'</button>'}).join('');
+  document.getElementById('net').textContent=st.online?'● Online':'● Luring';
+  document.getElementById('outlet').textContent='Kedai Kopi Semarang · '+st.role;
+  var old=document.querySelector('.sheet,.toast');while(old){old.remove();old=document.querySelector('.sheet,.toast')}
+  var tmp=document.createElement('div');tmp.innerHTML=vSheet()+(st.toast?'<div class="toast" role="status">'+st.toast+'</div>':'');
+  while(tmp.firstChild)document.getElementById('app').appendChild(tmp.firstChild)}
+document.getElementById('app').addEventListener('click',function(e){
+  var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a,d=b.dataset;
+  if(a==='tab'){st.tab=d.t}
+  else if(a==='add'){var k=canAdd(d.id);if(k){return toast('Stok '+S[k].n+' tidak cukup')}st.cart[d.id]=(st.cart[d.id]||0)+1}
+  else if(a==='dec'){st.cart[d.id]=Math.max(0,(st.cart[d.id]||0)-1);if(!st.cart[d.id])delete st.cart[d.id]}
+  else if(a==='m'){st.method=d.m}
+  else if(a==='pay'){var n=need(),rows=[];P.forEach(function(x){var q=st.cart[x.id];if(q){rows.push([x.n+' × '+q,rp(q*x.p)]);st.sold[x.id]+=q}});
+    for(var k2 in n)S[k2].s=Math.max(0,S[k2].s-n[k2]);
+    var t=total();st.omzet+=t;st.trx++;st.sheet={type:'struk',rows:rows,total:rp(t),method:st.method+(st.online?'':' · antre sinkronisasi')};st.cart={};
+    var L=low();if(L.length)setTimeout(function(){toast('Stok menipis: '+L.map(function(k){return S[k].n}).join(', '))},50)}
+  else if(a==='close'){st.sheet=null}
+  else if(a==='restock'){S[d.k].s+=S[d.k].m;toast('Stok '+S[d.k].n+' bertambah')}
+  else if(a==='po'){st.sheet={type:'po',rows:low().map(function(k){return [S[k].n,Math.ceil(S[k].m*2-S[k].s)+' '+S[k].u]})}}
+  else if(a==='per'){st.per=d.p}
+  else if(a==='role'){st.role=d.r}
+  else if(a==='net'){st.online=!st.online}
+  else if(a==='plan'){st.plan=d.p;toast('Paket '+d.p+' dipilih (simulasi)')}
+  else if(a==='exp'){toast('Laporan siap diunduh (simulasi)')}
+  draw()});
+draw();
+</script>
+</body>
+</html>
